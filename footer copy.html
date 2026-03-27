@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riva — Business Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #405d5d;
+        --accent: #d8a484;
+        --card-bg: #ffffff;
+        --page-bg: #f4f2ef;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      /*
+        Email layout norms (widely documented): main content ~600px wide (600–640px sweet spot,
+        max ~800px); header/body/footer share the same width. Horizontal padding ~20px inside
+        the 600px frame is common so copy and assets do not sit flush to the viewport edge.
+        Footer block height is not standardized; this card uses a fixed wide ratio to stay compact.
+        Sources: sendhtml.email (600px container), GlockApps (600px template, consistent sections).
+      */
+      .email-footer-shell {
+        width: 100%;
+        max-width: 400px;
+        padding: 0 16px;
+        box-sizing: border-box;
+      }
+
+      .email-footer-shell,
+      .email-footer-shell * {
+        font-family: "DM Sans", Arial, Helvetica, sans-serif;
+      }
+
+      /* Fills shell inner width with a slightly wider ratio to keep the footer visually tighter. */
+      .card {
+        width: 100%;
+        margin: 0 auto;
+        aspect-ratio: 2.35 / 1;
+        display: flex;
+        background: var(--card-bg);
+        box-shadow:
+          0 4px 14px rgba(15, 35, 35, 0.07),
+          0 1px 3px rgba(15, 35, 35, 0.05);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      /* Left media keeps a clean 50/50 split with the content column. */
+      .card__media {
+        position: relative;
+        flex: 0 0 50%;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .card__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 58%;
+        display: block;
+      }
+
+      .card__riva {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(1rem, 4.2vw, 1.4rem);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #ffffff;
+        text-transform: uppercase;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+      }
+
+      .card__body {
+        flex: 1 1 50%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: clamp(0.45rem, 1.8vw, 0.62rem) clamp(0.5rem, 2vw, 0.72rem);
+        background: var(--card-bg);
+      }
+
+      .card__name {
+        margin: 0;
+        font-size: clamp(0.75rem, 2.2vw, 0.92rem);
+        font-weight: 700;
+        line-height: 1.1;
+        color: var(--ink);
+      }
+
+      .card__title {
+        margin: 0.16rem 0 0;
+        font-size: clamp(0.56rem, 1.8vw, 0.66rem);
+        font-weight: 400;
+        font-style: italic;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+
+      .card__contact {
+        margin-top: clamp(0.32rem, 1.4vw, 0.45rem);
+        display: flex;
+        flex-direction: column;
+        gap: 0.22rem;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 0.28rem;
+        font-size: clamp(0.54rem, 1.7vw, 0.64rem);
+        font-weight: 500;
+        color: var(--accent);
+        line-height: 1.15;
+      }
+
+      .row svg {
+        flex-shrink: 0;
+      }
+
+      .card__social {
+        margin-top: auto;
+        padding-top: clamp(0.26rem, 1.2vw, 0.38rem);
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .icon {
+        width: 11px;
+        height: 11px;
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-footer-shell">
+      <article class="card" aria-label="Riva business card">
+        <div class="card__media">
+          <img
+            src="data:image/webp;base64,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"
+            alt=""
+            width="280"
+            height="238"
+            decoding="async"
+          />
+          <span class="card__riva" aria-hidden="true">RIVA</span>
+        </div>
+        <div class="card__body">
+          <header>
+            <h1 class="card__name">Enrique Silva</h1>
+            <p class="card__title">E-commerce Director</p>
+          </header>
+          <div class="card__contact">
+            <div class="row">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  d="M9.2 8.3c.35 2.1 1.4 3.85 3.55 5.95 2.15 2.1 3.9 3.15 6.05 3.45.45.06.85-.12 1.1-.55l.65-1.1c.2-.35.12-.78-.2-1.05l-1.45-1.1a.85.85 0 0 0-.95.02l-.45.28a.55.55 0 0 1-.65-.1 10.2 10.2 0 0 1-2.35-2.35.55.55 0 0 1-.08-.62l.22-.42a.85.85 0 0 0-.05-.92L13.4 7.35a.75.75 0 0 0-1-.18c-.55.32-1.05.7-1.2 1.13z"
+                />
+              </svg>
+              <span>(55) 1234 5678</span>
+            </div>
+            <div class="row">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 20.35l-1.45-1.32C6.4 14.85 3.5 12.28 3.5 9.12 3.5 6.55 5.54 4.5 8.12 4.5c1.52 0 2.98.71 3.88 1.82A4.94 4.94 0 0 1 15.88 4.5c2.58 0 4.62 2.05 4.62 4.62 0 3.16-2.9 5.73-7.05 9.91L12 20.35z"
+                />
+              </svg>
+              <span>www.rivahealth.co</span>
+            </div>
+          </div>
+          <div class="card__social">
+            <div class="row">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect
+                  x="3"
+                  y="3"
+                  width="18"
+                  height="18"
+                  rx="5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3.25"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <circle cx="17" cy="7" r="1.1" fill="currentColor" />
+              </svg>
+              <span>Rivahealth.co</span>
+            </div>
+            <div class="row">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"
+                />
+              </svg>
+              <span>Rivahealth.co</span>
+            </div>
+            <div class="row">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M13.6 10.55 20.45 3h-1.62l-5.95 6.56L8.3 3H3.7l7.18 10.45L3.7 21h1.62l6.28-6.92L15.7 21h4.6l-6.7-10.45zM6.1 4.3h2.1l9.65 13.9h-2.1L6.1 4.3z"
+                />
+              </svg>
+              <span>Rivahealth_co</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>
